@@ -20,6 +20,7 @@ import { ProductCardComponent } from './shared/component/product-card/product-ca
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { AuthInterceptor } from './auth.interceptor';
 import { AuthComponent } from './auth/auth.component';
+import { ErrorInterceptor } from './error.interceptor';
 
 @NgModule({
   declarations: [
@@ -49,6 +50,11 @@ import { AuthComponent } from './auth/auth.component';
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptor,
       multi: true
+    },
+    {
+      provide:HTTP_INTERCEPTORS,
+      useClass:ErrorInterceptor,
+      multi:true
     }
   ],
   bootstrap: [AppComponent]

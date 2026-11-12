@@ -16,3 +16,8 @@ export interface rating{
 export interface Iresponce{
     [key:string] :Iproduct
 }
+
+export interface Iproductdata {
+    action:string,
+    data:Iproduct
+}

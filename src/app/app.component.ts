@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { asyncScheduler, BehaviorSubject, observeOn } from 'rxjs';
 
 @Component({
@@ -7,6 +8,8 @@ import { asyncScheduler, BehaviorSubject, observeOn } from 'rxjs';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
+  constructor(public router: Router) {}
+
   static  loading$ = new BehaviorSubject<boolean>(false);
 
   title = 'routing-1';

@@ -6,6 +6,7 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { GetConfirmComponent } from 'src/app/get-confirm/get-confirm.component';
 import { SnackbarService } from '../../service/snackbar.service';
 import { filter, switchMap } from 'rxjs';
+import { AuthService } from 'src/app/auth.service';
 
 @Component({
   selector: 'app-user-details',
@@ -21,10 +22,11 @@ export class UserDetailsComponent implements OnInit {
     private _http:UserService,
     private mat_dialog:MatDialog,
     private _router:Router,
-    private snackbar:SnackbarService
+    private snackbar:SnackbarService,
+    private _auth:AuthService
   ) { }
 
-  ngOnInit(): void {
+  ngOnInit(): void { 
     this.fetchuser()
     
   }
@@ -52,10 +54,13 @@ export class UserDetailsComponent implements OnInit {
   }
 
   onEdit() {
+    let userrole= this._auth.getUserRole
     this._router.navigate(['edit'],{
       relativeTo:this._route,
+      queryParamsHandling:'preserve',
       queryParams:{
-        user:JSON.stringify(this.userObj)
+        user:JSON.stringify(this.userObj),
+        UserRole:userrole
       }
     })
   }

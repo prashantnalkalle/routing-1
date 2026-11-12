@@ -86,25 +86,12 @@ export class AuthComponent {
         })
       },
       error:err =>{
-        this.snackbar.opensnackbar(err)
+        // this.snackbar.opensnackbar(err)
       }
     });
   }
 
 
-//   message: 'Login Successfully !!!', token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiO…A3M30.Cu0eveP3e4Ql-sMwId48YihfpUWhqYRzdJ1yPqTaCec', userRole: 'superAdmin', email: 'may@gmail.com'}
-// email
-// : 
-// "may@gmail.com"
-// message
-// : 
-// "Login Successfully !!!"
-// token
-// : 
-// "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2N2I3OWYxNzUwMWNjOWNjN2ZiYjc4MjEiLCJ1c2VyUm9sZSI6InN1cGVyQWRtaW4iLCJpYXQiOjE3OTM2NDQ0NzMsImV4cCI6MTc5MzY0ODA3M30.Cu0eveP3e4Ql-sMwId48YihfpUWhqYRzdJ1yPqTaCec"
-// userRole
-// : 
-// "superAdmin"
 
   signup(): void {
     this.form.markAllAsTouched();
@@ -122,7 +109,7 @@ export class AuthComponent {
         this.mode = 'login'
       },
       error:err =>{
-        this.snackbar.opensnackbar(err)
+        // this.snackbar.opensnackbar(err)
       }
     });
   }

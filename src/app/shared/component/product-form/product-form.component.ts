@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Iproduct } from 'src/module/product';
+import { Iproduct, Iproductdata } from 'src/module/product';
 import { ProductService } from '../../service/product.service';
 import { SnackbarService } from '../../service/snackbar.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -61,6 +61,12 @@ export class ProductFormComponent implements OnInit {
     this._service.createProduct(product).subscribe({
       next:res =>{
         this.productForm.reset()
+        product.id = res.name
+        let productObj :Iproductdata ={
+          action:'Add',
+          data:product
+        }
+        this._service.Productdata(productObj)
         this._router.navigate(['products'])
         this.snackbar.opensnackbar(`The New Product With Id ${res.name} is Added Successfully!!`)
 
@@ -83,6 +89,11 @@ export class ProductFormComponent implements OnInit {
       next:res =>{
         this.productForm.reset()
         this.iseditmode = false
+        let productObj:Iproductdata ={
+          action:'Update',
+          data:product
+        }
+        this._service.Productdata(productObj)
         this._router.navigate(['products'])
         this.snackbar.opensnackbar(`The Product With Id ${product.id} is Updated Successfully!!`)
       },

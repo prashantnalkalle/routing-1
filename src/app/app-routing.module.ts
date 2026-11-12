@@ -9,16 +9,21 @@ import { ProductDashComponent } from './shared/component/product-dash/product-da
 import { ProductCardComponent } from './shared/component/product-card/product-card.component';
 import { ProductFormComponent } from './shared/component/product-form/product-form.component';
 import { AuthComponent } from './auth/auth.component';
+import { CanActivateGuard } from './can-activate.guard';
 
 const routes: Routes = [
-  { path: '', 
-    component:AuthComponent
+  { path:'', 
+    component:AuthComponent,
   },
   { path: 'home', 
-    component: HomeComponent  
+    component: HomeComponent ,
+    canActivate:[CanActivateGuard],
+    data:['admin','superAdmin','buyer','candidate']
   },
   { path: 'users', 
     component: UsersDashComponent ,
+    canActivate:[CanActivateGuard],
+    data:['admin','superAdmin'],
     children:[
        {
     path:'add',
@@ -35,26 +40,30 @@ const routes: Routes = [
     ]
   },
   { path: 'about', 
-    component: AboutComponent  
+    component: AboutComponent,
+    canActivate:[CanActivateGuard],
+    data:['superAdmin']
   },
-  { path: 'auth', component: AuthComponent },
   {
     path:'products',
-    component:ProductDashComponent
+    canActivate:[CanActivateGuard],
+    component:ProductDashComponent,
+    data:['admin','superAdmin','buyer','candidate'],
+    children:[
+      {
+        path:'add',
+        component:ProductFormComponent
+      },
+      {
+        path:':id',
+        component:ProductCardComponent
+      },
+      {
+        path:':id/edit',
+        component:ProductFormComponent
+      }
+    ]
   },
-  {
-    path:'products/add',
-    component:ProductFormComponent
-  },
-  {
-    path:'products/:id',
-    component:ProductCardComponent
-  },
-  {
-    path:'products/:id/edit',
-    component:ProductFormComponent
-  }
-
 ];
 
 @NgModule({

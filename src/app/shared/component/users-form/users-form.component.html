@@ -139,10 +139,10 @@
 
                       
 
-                        <button *ngIf="!iseditmode" type="submit" class="btn btn-primary">
+                        <button *ngIf="!iseditmode"  type="submit" class="btn btn-primary">
                            Add User
                         </button>
-                        <button *ngIf="iseditmode" (click)="onUpdate()" type="button" class="btn btn-success">
+                        <button *ngIf="iseditmode" [disabled]="userRole ==='Candidate'" (click)="onUpdate()" type="button" class="btn btn-success">
                             Update User
                         </button>
                     </form>

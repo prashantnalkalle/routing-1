@@ -17,7 +17,7 @@ export class UsersFormComponent implements OnInit {
 
   userform!:FormGroup
   editUserId: string | null = null
-
+  userRole!:string
   constructor(
     private http:UserService,
     private routes:Router,
@@ -43,7 +43,7 @@ export class UsersFormComponent implements OnInit {
 
     this.route.queryParams.subscribe({
       next:res =>{
-        if(res['user']){
+        if(res['user'] ){
           this.iseditmode = true
           this.skillArray.clear();
           let user = JSON.parse(res['user'])
@@ -52,7 +52,14 @@ export class UsersFormComponent implements OnInit {
             this.skillArray.push(new FormControl(skill, Validators.required));
           }
           this.userform.patchValue(user);
+          this.userRole= JSON.parse(res['UserRole'])
+          if(this.userRole === 'Candidate') {
+            this.userform.disable()
+          }
         }
+        
+          
+        
       }
     })
 

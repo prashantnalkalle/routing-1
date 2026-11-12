@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ProductService } from '../../service/product.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Iproduct } from 'src/module/product';
+import { Iproduct, Iproductdata } from 'src/module/product';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { GetConfirmComponent } from 'src/app/get-confirm/get-confirm.component';
 import { filter, pipe, switchMap } from 'rxjs';
@@ -60,6 +60,11 @@ export class ProductCardComponent implements OnInit {
           )
           .subscribe(res =>{
             console.log(res)
+            let productObj:Iproductdata ={
+              action:'Remove',
+              data:this.product
+            }
+            this._service.Productdata(productObj)
             this.snackbar.opensnackbar(`The Product With Id ${id} is Removed Successfully!!`)
             this._router.navigate(['products'])
           })

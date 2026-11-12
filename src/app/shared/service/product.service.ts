@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { map, Observable } from 'rxjs';
+import { map, Observable, Subject } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { Ires } from 'src/module/interface';
-import { Iproduct, Iresponce } from 'src/module/product';
+import { Iproduct, Iproductdata, Iresponce } from 'src/module/product';
 
 @Injectable({
   providedIn: 'root'
@@ -12,6 +12,10 @@ export class ProductService {
 
   Base_url = environment.Base_url
   Post_url = `${this.Base_url}/products.json`
+
+  private productSub$:Subject<Iproductdata> = new Subject()
+
+  productsubObs$:Observable<Iproductdata> = this.productSub$.asObservable()
 
   constructor(private http: HttpClient) { }
 
@@ -33,6 +37,11 @@ export class ProductService {
 
     return this.http.post<Ires>(this.Post_url,product)
 
+  }
+
+
+  Productdata(productdata:Iproductdata) {
+    this.productSub$.next(productdata)
   }
 
   UpdateProduct(proudct:Iproduct):Observable<Iproduct> {
